@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --sf-green: #1a7a4a;
+  --sf-gold: #f59e0b;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-surface-50 text-ink-950 antialiased transition-colors duration-200;
+}
+
+.dark body {
+  background-color: #0f172a;
+  color: #f8fafc;
+}
+
+::selection {
+  background: rgba(26, 122, 74, 0.18);
+}
+
+@layer utilities {
+  .sf-container {
+    @apply mx-auto w-full max-w-6xl px-4;
+  }
+  .sf-card {
+    @apply rounded-2xl border border-black/5 bg-surface-0 shadow-soft transition-shadow duration-200 dark:border-white/10 dark:bg-[#1e293b] dark:shadow-[0_10px_40px_rgba(0,0,0,0.35)];
+  }
+  .sf-muted {
+    @apply text-ink-500 dark:text-slate-400;
+  }
+  .sf-shimmer {
+    background: linear-gradient(
+      90deg,
+      rgba(17, 24, 39, 0.06) 0%,
+      rgba(17, 24, 39, 0.10) 35%,
+      rgba(17, 24, 39, 0.06) 70%
+    );
+    background-size: 220% 100%;
+    animation: sf-shimmer 1.2s ease-in-out infinite;
+  }
+}
+
+@keyframes sf-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: 0% 0;
+  }
+}
+
+.dark .text-ink-950 {
+  color: #f8fafc !important;
+}
+
+.dark .text-ink-500 {
+  color: #94a3b8 !important;
+}
+
+.dark .text-ink-600 {
+  color: #cbd5e1 !important;
+}
+
+.tour-spotlight {
+  position: relative;
+  z-index: 75;
+  border-radius: 1rem;
+  outline: 3px solid rgba(245, 158, 11, 0.85);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.5);
+  animation: sf-pulse-outline 1.4s ease-in-out infinite;
+}
+
+.dark .tour-spotlight {
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.65);
+}
+
+@keyframes sf-pulse-outline {
+  0%,
+  100% {
+    outline-color: rgba(245, 158, 11, 0.55);
+    outline-width: 3px;
+  }
+  50% {
+    outline-color: rgba(245, 158, 11, 1);
+    outline-width: 4px;
+  }
+}
